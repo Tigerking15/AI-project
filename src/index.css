@@ -418,9 +418,25 @@ textarea { resize: vertical; min-height: 80px; }
   color: var(--text-dimmer);
 }
 .chat-content {
-  white-space: pre-wrap;
+  white-space: normal;
   font-size: 13px;
   line-height: 1.6;
+}
+.chat-content p {
+  margin-bottom: 12px;
+}
+.chat-content p:last-child {
+  margin-bottom: 0;
+}
+.chat-content ul, .chat-content ol {
+  margin-bottom: 12px;
+  padding-left: 20px;
+}
+.chat-content li {
+  margin-bottom: 4px;
+}
+.chat-content strong {
+  font-weight: 700;
 }
 .chat-input-row { margin-top: 14px; }
 .chat-send-btn {

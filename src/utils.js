@@ -60,13 +60,10 @@ export function parseMarkdownClauses(text) {
       // Clean up: convert HTML tags first
       body = cleanHtmlTags(body)
       
-      // Collapse all excess whitespace and random newlines into single spaces
-      body = body.replace(/\s+/g, ' ').trim()
-
-      // Now insert proper newlines only before bullet points
+      // Remove pipes leaking from tables and format • as standard markdown lists
       body = body
-        .replace(/^\s*•\s*/g, '')         // remove leading bullet on first line
-        .replace(/\s*•\s*/g, '\n• ')      // formalize bullet points with newlines
+        .replace(/\|/g, '')
+        .replace(/\s*•\s*/g, '\n- ')
         .trim()
 
       clauses.push({
@@ -86,7 +83,7 @@ export function parseMarkdownClauses(text) {
     clauses.push({
       clause_number: parseInt(match[1]),
       title: match[2].trim(),
-      simplified: match[3].replace(/<br>/g, ' ').replace(/\|/g, '').trim(),
+      simplified: match[3].replace(/<br>/g, ' ').replace(/\|/g, '').replace(/\s*•\s*/g, '\n- ').trim(),
       risk_level: detectRisk(match[3])
     })
   }
@@ -101,7 +98,7 @@ export function parseMarkdownClauses(text) {
         clauses.push({
           clause_number: i,
           title: cols[0].replace(/\*\*/g, ''),
-          simplified: cols[cols.length - 1],
+          simplified: cols[cols.length - 1].replace(/\s*•\s*/g, '\n- ').trim(),
           risk_level: 'medium'
         })
       }

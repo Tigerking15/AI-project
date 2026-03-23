@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import ReactMarkdown from 'react-markdown'
 import { escHtml } from '../utils'
 
 export default function ClauseCard({ clause, index }) {
@@ -27,8 +28,8 @@ export default function ClauseCard({ clause, index }) {
               {clause.original_excerpt}
             </div>
           )}
-          <div style={{ fontSize: '14px', lineHeight: 1.7, color: 'var(--text)', marginBottom: '12px', whiteSpace: 'pre-wrap' }}>
-            {clause.simplified || ''}
+          <div className="chat-content" style={{ fontSize: '14px', lineHeight: 1.7, color: 'var(--text)', marginBottom: '12px' }}>
+            <ReactMarkdown>{clause.simplified || ''}</ReactMarkdown>
           </div>
           <div className="clause-tags">
             {(clause.key_obligations || []).map((o, i) => (

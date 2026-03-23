@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import ReactMarkdown from 'react-markdown'
 import { callOpenRouter } from '../services/legalChatChain'
 import { getTimestamp } from '../utils'
 
@@ -87,7 +88,9 @@ export default function LegalChatbot({ documentContext, disabled }) {
         {messages.map((msg, index) => (
           <div className={`chat-msg ${msg.role}`} key={`${msg.ts}-${index}`}>
             <div className="chat-meta">[{msg.ts}] {msg.role === 'user' ? 'You' : 'LegalChat'}</div>
-            <div className="chat-content">{msg.content}</div>
+            <div className="chat-content">
+              <ReactMarkdown>{msg.content}</ReactMarkdown>
+            </div>
           </div>
         ))}
       </div>
